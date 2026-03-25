@@ -20,6 +20,7 @@ export const navItems: NavItem[] = [
       { label: "About Relay", href: "/pages/about" },
       { label: "Our Team", href: "/pages/team" },
       { label: "Our Process", href: "/pages/process" },
+      { label: "FAQs", href: "/pages/faqs" },
       { label: "Contact", href: "/pages/contact" },
     ],
   },
@@ -51,6 +52,7 @@ export const navItems: NavItem[] = [
     label: "News",
     href: "/news",
     children: [
+      { label: "Blog Hub", href: "/blog" },
       { label: "Insights Hub", href: "/news/insights-hub" },
       { label: "AI Attribution in 2026", href: "/news/ai-attribution-2026" },
       { label: "Engineering Fast Funnels", href: "/news/engineering-fast-funnels" },

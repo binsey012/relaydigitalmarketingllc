@@ -38,10 +38,10 @@ export function Hero({ images }: HeroProps) {
             Smart Digital Growth Solutions
           </p>
           <h1 className="critical-title max-w-3xl text-5xl font-bold leading-[0.94] text-white sm:text-6xl xl:text-[5.4rem]">
-            We Build Smart Business Solutions For High-Trust Marketing Brands.
+            We Build Digital Marketing Websites That Look Premium And Convert With Clarity.
           </h1>
           <p className="mt-6 max-w-xl text-base leading-8 text-[#c7c0a6] sm:text-lg">
-            Grow your business with a full-page digital experience designed around premium presentation, performance-focused UX, and conversion-ready messaging.
+            Relay Digital Marketing combines strategy, SEO structure, premium UI direction, and performance-ready implementation to help service brands look more credible and close more qualified leads.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
             <Link
@@ -83,19 +83,20 @@ export function Hero({ images }: HeroProps) {
             CRO Focused
           </div>
 
-          <div className="absolute right-[14%] top-[6%] h-[540px] w-[420px] overflow-hidden rounded-[2rem] lg:w-[470px]">
-            <Image src={primary.url} alt={primary.alt} fill priority sizes="(max-width: 1024px) 100vw, 45vw" className="object-contain object-center drop-shadow-[0_24px_60px_rgba(0,0,0,0.45)]" />
+          <div className="absolute right-[14%] top-[6%] h-[540px] w-[420px] overflow-hidden rounded-[2rem] border border-[rgba(244,196,48,0.14)] bg-[#111111] lg:w-[470px]">
+            <Image src={primary.url} alt={primary.alt} fill priority sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover object-center opacity-92 drop-shadow-[0_24px_60px_rgba(0,0,0,0.45)]" />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,10,10,0.08),rgba(10,10,10,0.34))]" />
           </div>
 
           <div className="absolute left-[10%] top-[16%] rounded-2xl border border-[rgba(244,196,48,0.12)] bg-[#101111]/82 p-4 backdrop-blur-md">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#f4c430]">Launch Systems</p>
-            <p className="mt-2 text-sm text-[#d7d0b6]">Modern funnels, landing systems, and technical SEO.</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#f4c430]">Digital Marketing</p>
+            <p className="mt-2 text-sm text-[#d7d0b6]">SEO, campaigns, analytics, content, and premium website execution.</p>
           </div>
 
           <div className="absolute left-[18%] bottom-[14%] max-w-xs rounded-[1.6rem] border border-[rgba(244,196,48,0.14)] bg-[#101111]/86 p-5 shadow-[0_20px_55px_rgba(0,0,0,0.28)] backdrop-blur-md">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#f4c430]">Creative Direction</p>
             <p className="mt-3 text-sm leading-7 text-[#c7c0a6]">
-              Confident layouts, cinematic contrast, and high-intent UX structure built to make service brands feel larger and more trusted.
+              Relevant marketing visuals, sharper proof hierarchy, and higher-trust presentation built for service businesses competing on expertise.
             </p>
           </div>
 

@@ -1,9 +1,12 @@
 import Image from "next/image";
+import { AwardsTrustSection } from "@/components/home/AwardsTrustSection";
+import { BlogPreview } from "@/components/home/BlogPreview";
 import { Hero } from "@/components/home/Hero";
 import { ClientLogoCloud } from "@/components/home/ClientLogoCloud";
 import { NewsPreview } from "@/components/home/NewsPreview";
 import { PortfolioMasonry } from "@/components/home/PortfolioMasonry";
 import { PricingToggle } from "@/components/home/PricingToggle";
+import { ProcessOverview } from "@/components/home/ProcessOverview";
 import { ServicesGrid } from "@/components/home/ServicesGrid";
 import { StatsCounters } from "@/components/home/StatsCounters";
 import { TextAdsCarousel } from "@/components/home/TextAdsCarousel";
@@ -16,26 +19,64 @@ export const metadata = {
 };
 
 export default async function Home() {
-  const [heroImages, serviceImages, galleryImages, storyImages] = await Promise.all([
-    getUnsplashImages("virtual reality business technology professional innovation", 3),
-    getUnsplashImages("website design team dashboard analytics office", 3),
-    getUnsplashImages("seo analytics ecommerce marketing office", 4),
-    getUnsplashImages("creative director presentation modern boardroom marketing", 1),
+  const [heroImages, serviceImages, storyImages, portfolioImages] = await Promise.all([
+    Promise.all([
+      getUnsplashImages("digital marketing team analytics strategy meeting", 1),
+      getUnsplashImages("marketing analytics dashboard laptop office", 1),
+      getUnsplashImages("digital campaign planning creative office", 1),
+    ]).then((items) => items.map((item) => item[0]).filter(Boolean)),
+    Promise.all([
+      getUnsplashImages("digital strategy workshop business team", 1),
+      getUnsplashImages("web development code agency laptop", 1),
+      getUnsplashImages("content marketing planning editorial desk", 1),
+    ]).then((items) => items.map((item) => item[0]).filter(Boolean)),
+    getUnsplashImages("digital marketing team presentation boardroom", 1),
+    Promise.all([
+      getUnsplashImages("seo analytics report laptop office", 1),
+      getUnsplashImages("marketing team meeting campaign planning", 1),
+      getUnsplashImages("website design review laptop mobile ui", 1),
+      getUnsplashImages("social media strategy planning agency office", 1),
+    ]).then((items) => items.map((item) => item[0]).filter(Boolean)),
   ]);
 
-  const storyImage = storyImages[0] ?? heroImages[0] ?? galleryImages[0] ?? {
+  const storyImage = storyImages[0] ?? heroImages[0] ?? portfolioImages[0] ?? {
     id: "story-fallback",
     url: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=80&fm=webp",
     alt: "Creative strategy meeting",
     author: "Unsplash",
   };
 
+  const portfolioItems = [
+    {
+      image: portfolioImages[0] ?? storyImage,
+      title: "SEO Visibility Rebuild",
+      summary: "Search-focused restructuring for service pages that need cleaner relevance and better lead quality.",
+    },
+    {
+      image: portfolioImages[1] ?? storyImage,
+      title: "Campaign Planning Sprint",
+      summary: "A collaborative planning cycle that aligns offers, landing pages, and campaign launch sequencing.",
+    },
+    {
+      image: portfolioImages[2] ?? storyImage,
+      title: "UX Conversion Review",
+      summary: "Interface improvements designed to reduce friction and raise confidence before contact form submission.",
+    },
+    {
+      image: portfolioImages[3] ?? storyImage,
+      title: "Social Growth Playbook",
+      summary: "Brand-consistent content and campaign planning for more coordinated visibility across channels.",
+    },
+  ];
+
   return (
     <main>
       <TextAdsCarousel />
       <Hero images={heroImages} />
+      <AwardsTrustSection />
       <ClientLogoCloud />
       <ServicesGrid images={serviceImages} />
+      <ProcessOverview />
 
       <section className="mx-auto grid w-full max-w-7xl gap-8 px-6 py-16 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
         <article className="soft-card overflow-hidden rounded-[2rem] p-3">
@@ -44,31 +85,32 @@ export default async function Home() {
           </div>
         </article>
         <article>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#f4c430]">Why This Design Direction Works</p>
-          <h2 className="mt-3 text-4xl font-bold text-white sm:text-5xl">A stronger homepage narrative, built for trust before the pitch.</h2>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#f4c430]">Why Relay Works</p>
+          <h2 className="mt-3 text-4xl font-bold text-white sm:text-5xl">A digital marketing partner that can think strategically and execute visually.</h2>
           <p className="mt-5 max-w-2xl text-base leading-8 text-white/78 sm:text-lg">
-            The homepage now leans into the uploaded inspiration: darker stage design, technology-forward energy, and a clearer split between headline message and visual focal point. That makes the brand feel more modern and more decisive.
+            The strongest service websites do not separate design from performance. They combine better positioning, more relevant visuals, stronger trust signals, and a build quality that supports campaigns, SEO, and lead generation together.
           </p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             <div className="soft-card rounded-[1.8rem] p-5">
-              <h3 className="text-lg font-semibold text-white">Reference-Led Direction</h3>
-              <p className="mt-3 text-sm leading-7 text-[#c7c0a6]">The hero now echoes the uploaded layout with a dark grid field, bold left copy block, and a dominant technology-themed right visual.</p>
+              <h3 className="text-lg font-semibold text-white">Relevant Brand Presentation</h3>
+              <p className="mt-3 text-sm leading-7 text-[#c7c0a6]">Stock imagery is now focused on real digital marketing contexts such as analytics, campaign strategy, workshops, dashboards, and web execution.</p>
             </div>
             <div className="soft-card rounded-[1.8rem] p-5">
               <h3 className="text-lg font-semibold text-white">Performance-First Execution</h3>
-              <p className="mt-3 text-sm leading-7 text-[#c7c0a6]">Curated remote imagery, static generation, optimized media formats, and clean semantic structure keep the page visually rich without dragging performance.</p>
+              <p className="mt-3 text-sm leading-7 text-[#c7c0a6]">Curated image selection, static generation, optimized formats, and better content hierarchy help the site feel polished without becoming heavy.</p>
             </div>
             <div className="soft-card rounded-[1.8rem] p-5 sm:col-span-2">
               <h3 className="text-lg font-semibold text-white">Conversion-Focused Messaging</h3>
-              <p className="mt-3 text-sm leading-7 text-[#c7c0a6]">Every block is still built around business outcomes: stronger perception, better qualified leads, and lower friction for contact and proposal requests.</p>
+              <p className="mt-3 text-sm leading-7 text-[#c7c0a6]">Awards, review rating, process clarity, FAQs, and blog content all reduce friction for buyers who need more confidence before they make contact.</p>
             </div>
           </div>
         </article>
       </section>
 
       <StatsCounters />
-      <PortfolioMasonry images={galleryImages} />
+      <PortfolioMasonry items={portfolioItems} />
       <PricingToggle />
+      <BlogPreview />
       <NewsPreview />
 
       <section className="mx-auto w-full max-w-7xl px-6 pb-24 pt-8">
