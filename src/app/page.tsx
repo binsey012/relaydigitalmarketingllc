@@ -1,65 +1,95 @@
 import Image from "next/image";
+import { Hero } from "@/components/home/Hero";
+import { ClientLogoCloud } from "@/components/home/ClientLogoCloud";
+import { NewsPreview } from "@/components/home/NewsPreview";
+import { PortfolioMasonry } from "@/components/home/PortfolioMasonry";
+import { PricingToggle } from "@/components/home/PricingToggle";
+import { ServicesGrid } from "@/components/home/ServicesGrid";
+import { StatsCounters } from "@/components/home/StatsCounters";
+import { TextAdsCarousel } from "@/components/home/TextAdsCarousel";
+import { getUnsplashImages } from "@/lib/unsplash";
 
-export default function Home() {
+export const metadata = {
+  title: "Relay Digital Marketing LLC | Momentum Growth Engine",
+  description:
+    "Premium full-page digital marketing experience for relaydigitalmarketing.com with curated visuals, conversion architecture, and custom web development.",
+};
+
+export default async function Home() {
+  const [heroImages, serviceImages, galleryImages, storyImages] = await Promise.all([
+    getUnsplashImages("virtual reality business technology professional innovation", 3),
+    getUnsplashImages("website design team dashboard analytics office", 3),
+    getUnsplashImages("seo analytics ecommerce marketing office", 4),
+    getUnsplashImages("creative director presentation modern boardroom marketing", 1),
+  ]);
+
+  const storyImage = storyImages[0] ?? heroImages[0] ?? galleryImages[0] ?? {
+    id: "story-fallback",
+    url: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=80&fm=webp",
+    alt: "Creative strategy meeting",
+    author: "Unsplash",
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main>
+      <TextAdsCarousel />
+      <Hero images={heroImages} />
+      <ClientLogoCloud />
+      <ServicesGrid images={serviceImages} />
+
+      <section className="mx-auto grid w-full max-w-7xl gap-8 px-6 py-16 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+        <article className="soft-card overflow-hidden rounded-[2rem] p-3">
+          <div className="blob-frame relative h-[460px] overflow-hidden">
+            <Image src={storyImage.url} alt={storyImage.alt} fill sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover" />
+          </div>
+        </article>
+        <article>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#f4c430]">Why This Design Direction Works</p>
+          <h2 className="mt-3 text-4xl font-bold text-white sm:text-5xl">A stronger homepage narrative, built for trust before the pitch.</h2>
+          <p className="mt-5 max-w-2xl text-base leading-8 text-white/78 sm:text-lg">
+            The homepage now leans into the uploaded inspiration: darker stage design, technology-forward energy, and a clearer split between headline message and visual focal point. That makes the brand feel more modern and more decisive.
           </p>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            <div className="soft-card rounded-[1.8rem] p-5">
+              <h3 className="text-lg font-semibold text-white">Reference-Led Direction</h3>
+              <p className="mt-3 text-sm leading-7 text-[#c7c0a6]">The hero now echoes the uploaded layout with a dark grid field, bold left copy block, and a dominant technology-themed right visual.</p>
+            </div>
+            <div className="soft-card rounded-[1.8rem] p-5">
+              <h3 className="text-lg font-semibold text-white">Performance-First Execution</h3>
+              <p className="mt-3 text-sm leading-7 text-[#c7c0a6]">Curated remote imagery, static generation, optimized media formats, and clean semantic structure keep the page visually rich without dragging performance.</p>
+            </div>
+            <div className="soft-card rounded-[1.8rem] p-5 sm:col-span-2">
+              <h3 className="text-lg font-semibold text-white">Conversion-Focused Messaging</h3>
+              <p className="mt-3 text-sm leading-7 text-[#c7c0a6]">Every block is still built around business outcomes: stronger perception, better qualified leads, and lower friction for contact and proposal requests.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <StatsCounters />
+      <PortfolioMasonry images={galleryImages} />
+      <PricingToggle />
+      <NewsPreview />
+
+      <section className="mx-auto w-full max-w-7xl px-6 pb-24 pt-8">
+        <div className="rounded-[2.2rem] border border-[rgba(244,196,48,0.16)] bg-[linear-gradient(135deg,rgba(20,20,20,0.96),rgba(52,41,8,0.98),rgba(244,196,48,0.18))] px-7 py-10 sm:px-10 sm:py-12 shadow-[0_22px_55px_rgba(0,0,0,0.28)]">
+          <div className="flex flex-wrap items-center justify-between gap-6">
+            <div className="max-w-3xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#f4c430]">Ready To Launch</p>
+              <h2 className="mt-3 text-3xl font-bold text-white sm:text-5xl">Let’s turn relaydigitalmarketing.com into a flagship revenue asset.</h2>
+              <p className="mt-4 text-base leading-8 text-[#d7cfb0]">
+                This updated full-page layout delivers the darker technology-forward identity your client is pointing toward while staying compatible with your current Next.js and Namecheap VPS stack.
+              </p>
+            </div>
+            <a
+              href="/pages/contact"
+              className="rounded-full bg-[#f4c430] px-7 py-4 text-sm font-bold uppercase tracking-[0.14em] text-[#111111] transition hover:opacity-95"
+            >
+              Request Final Review
+            </a>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }

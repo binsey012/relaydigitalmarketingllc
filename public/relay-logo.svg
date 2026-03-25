@@ -1,0 +1,7 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Relay logo">
+  <rect x="8" y="8" width="112" height="112" rx="24" fill="#0A1128"/>
+  <path d="M36 94V34H66C80.3594 34 92 45.6406 92 60C92 74.3594 80.3594 86 66 86H48" stroke="#00D2FF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="72" y="26" width="34" height="8" rx="4" transform="rotate(24 72 26)" fill="#00D2FF" fill-opacity="0.95"/>
+  <rect x="62" y="22" width="30" height="6" rx="3" transform="rotate(24 62 22)" fill="#00D2FF" fill-opacity="0.5"/>
+  <rect x="53" y="18" width="24" height="4" rx="2" transform="rotate(24 53 18)" fill="#00D2FF" fill-opacity="0.25"/>
+</svg>
